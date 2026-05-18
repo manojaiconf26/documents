@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiro CLI Cheatsheet</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,monospace;font-size:11px;line-height:1.4;color:#1a1a1a;padding:10px;columns:3;column-gap:12px}
+h1{column-span:all;text-align:center;font-size:18px;margin-bottom:8px;color:#1e3a5f}
+h2{font-size:12px;background:#2563eb;color:#fff;padding:3px 6px;margin:6px 0 3px;border-radius:3px;break-after:avoid}
+h3{font-size:11px;color:#334155;margin:4px 0 2px;border-bottom:1px solid #cbd5e1;break-after:avoid}
+section{break-inside:avoid;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:4px}
+th{background:#f1f5f9;text-align:left;padding:2px 4px;font-size:9px;text-transform:uppercase;color:#64748b}
+td{padding:2px 4px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+td:first-child{white-space:nowrap}
+code{background:#f1f5f9;padding:0 2px;border-radius:2px;font-size:10px;font-family:'SF Mono',Consolas,monospace}
+pre{background:#1e3a5f;color:#e2e8f0;padding:4px 6px;border-radius:3px;font-size:9px;overflow-x:auto;margin:3px 0;white-space:pre-wrap;word-break:break-all}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ul{padding-left:14px;margin:2px 0}
+li{margin:1px 0}
+@media print{body{font-size:9px;columns:3;padding:5px}h1{font-size:14px}pre{font-size:8px}table{font-size:9px}}
+</style>
+</head>
+<body>
+<h1>Kiro CLI Cheatsheet</h1>
+
+<section>
+<h2>CLI Commands</h2>
+<table>
+<tr><td><code>kiro-cli chat</code></td><td>Start interactive chat</td></tr>
+<tr><td><code>chat --agent &lt;name&gt;</code></td><td>Use specific agent</td></tr>
+<tr><td><code>chat --model &lt;id&gt;</code></td><td>Use specific model</td></tr>
+<tr><td><code>chat --resume</code></td><td>Resume last session</td></tr>
+<tr><td><code>chat --resume-picker</code></td><td>Interactive session picker</td></tr>
+<tr><td><code>chat --list-sessions</code></td><td>List saved sessions</td></tr>
+<tr><td><code>chat --delete-session &lt;ID&gt;</code></td><td>Delete a session</td></tr>
+<tr><td><code>chat --no-interactive "q"</code></td><td>Headless mode</td></tr>
+<tr><td><code>chat --trust-all-tools</code></td><td>Auto-approve all tools</td></tr>
+<tr><td><code>chat --trust-tools=a,b</code></td><td>Auto-approve specific tools</td></tr>
+<tr><td><code>chat --legacy-mode</code></td><td>Legacy terminal UI</td></tr>
+<tr><td><code>agent list|create|edit|validate|set-default</code></td><td>Manage agents</td></tr>
+<tr><td><code>settings list --all</code></td><td>List all settings</td></tr>
+<tr><td><code>settings &lt;key&gt; &lt;value&gt;</code></td><td>Set a setting</td></tr>
+<tr><td><code>settings --delete &lt;key&gt;</code></td><td>Delete a setting</td></tr>
+<tr><td><code>settings open</code></td><td>Open in editor</td></tr>
+<tr><td><code>mcp</code></td><td>Manage MCP servers</td></tr>
+<tr><td><code>login / logout / whoami</code></td><td>Authentication</td></tr>
+<tr><td><code>diagnostic</code></td><td>Run diagnostic tests</td></tr>
+<tr><td><code>acp</code></td><td>Start Agent Client Protocol</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Slash Commands — Session & Navigation</h2>
+<table>
+<tr><td><code>/help</code></td><td>Show all commands</td></tr>
+<tr><td><code>/quit</code> <code>/exit</code></td><td>Exit chat</td></tr>
+<tr><td><code>/chat new [prompt]</code></td><td>Fresh conversation</td></tr>
+<tr><td><code>/chat save &lt;path&gt;</code></td><td>Save session</td></tr>
+<tr><td><code>/chat load &lt;path&gt;</code></td><td>Load session</td></tr>
+<tr><td><code>/clear</code></td><td>Erase history</td></tr>
+<tr><td><code>/compact</code></td><td>Summarize to free context</td></tr>
+<tr><td><code>/context</code></td><td>View context usage</td></tr>
+<tr><td><code>/context add|remove|clear</code></td><td>Manage context files</td></tr>
+<tr><td><code>/transcript</code></td><td>Open in $PAGER</td></tr>
+<tr><td><code>/copy</code></td><td>Copy last response</td></tr>
+<tr><td><code>/usage</code></td><td>Show billing info</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Slash Commands — Agent & Model</h2>
+<table>
+<tr><td><code>/agent [name]</code></td><td>Switch agent</td></tr>
+<tr><td><code>/agent create</code></td><td>Create agent (AI-assisted)</td></tr>
+<tr><td><code>/agent edit [name]</code></td><td>Edit agent config</td></tr>
+<tr><td><code>/model [name]</code></td><td>Switch model</td></tr>
+<tr><td><code>/plan [prompt]</code></td><td>Switch to planner</td></tr>
+<tr><td><code>/guide [question]</code></td><td>Switch to guide</td></tr>
+<tr><td><code>/spawn &lt;task&gt;</code></td><td>Spawn parallel session</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Slash Commands — Tools & MCP</h2>
+<table>
+<tr><td><code>/tools</code></td><td>View tools & permissions</td></tr>
+<tr><td><code>/tools trust &lt;names&gt;</code></td><td>Trust for session</td></tr>
+<tr><td><code>/tools untrust &lt;names&gt;</code></td><td>Revert to approval</td></tr>
+<tr><td><code>/tools trust-all</code></td><td>Trust all tools</td></tr>
+<tr><td><code>/tools reset</code></td><td>Reset permissions</td></tr>
+<tr><td><code>/mcp</code></td><td>MCP server status</td></tr>
+<tr><td><code>/prompts</code></td><td>List/execute MCP prompts</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Slash Commands — Code & Knowledge</h2>
+<table>
+<tr><td><code>/code init|status|logs|overview|summary</code></td><td>Code intelligence</td></tr>
+<tr><td><code>/knowledge show|add|remove|update|clear|cancel</code></td><td>Knowledge bases</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Slash Commands — Editing & Misc</h2>
+<table>
+<tr><td><code>/editor [text]</code></td><td>Open $EDITOR to compose</td></tr>
+<tr><td><code>/reply</code></td><td>Editor with last response</td></tr>
+<tr><td><code>/paste</code></td><td>Paste image from clipboard</td></tr>
+<tr><td><code>/hooks</code></td><td>View hooks</td></tr>
+<tr><td><code>/theme</code></td><td>Change color theme</td></tr>
+<tr><td><code>/feedback</code></td><td>Submit feedback</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Built-in Tools</h2>
+<table>
+<tr><td><code>fs_read</code></td><td>Read files, dirs, images</td></tr>
+<tr><td><code>fs_write</code></td><td>Create/modify files</td></tr>
+<tr><td><code>execute_bash</code></td><td>Shell commands</td></tr>
+<tr><td><code>grep</code></td><td>Regex search in files</td></tr>
+<tr><td><code>glob</code></td><td>Find files by pattern</td></tr>
+<tr><td><code>code</code></td><td>Code intelligence (tree-sitter + LSP)</td></tr>
+<tr><td><code>use_aws</code></td><td>AWS CLI API calls</td></tr>
+<tr><td><code>knowledge</code></td><td>Knowledge base store/retrieve</td></tr>
+<tr><td><code>web_search</code></td><td>Search the web</td></tr>
+<tr><td><code>web_fetch</code></td><td>Fetch URL content</td></tr>
+<tr><td><code>subagent</code></td><td>Spawn sub-agents (DAG)</td></tr>
+<tr><td><code>todo_list</code></td><td>Task tracking</td></tr>
+<tr><td><code>introspect</code></td><td>Search Kiro docs</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Built-in Agents</h2>
+<table>
+<tr><td><code>kiro_default</code></td><td>General-purpose agent</td></tr>
+<tr><td><code>kiro_guide</code></td><td>Answers Kiro CLI questions</td></tr>
+<tr><td><code>kiro_planner</code></td><td>Structured planning</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Agent Configuration</h2>
+<p>JSON files in <code>.kiro/agents/</code> (workspace) or <code>~/.kiro/agents/</code> (global)</p>
+<pre>{
+  "name": "my-agent",
+  "description": "...",
+  "prompt": "System prompt or file:///path",
+  "model": "&lt;model-id&gt;",
+  "tools": ["fs_read", "fs_write", "execute_bash"],
+  "allowedTools": ["fs_read", "grep"],
+  "toolsSettings": {
+    "fs_write": { "allowedPaths": ["src/**"] },
+    "execute_bash": { "autoAllowReadonly": true }
+  },
+  "resources": ["file://src/**/*.rs", "skill://.kiro/skills/**/SKILL.md"],
+  "hooks": { "agentSpawn": [{ "command": "git status" }] },
+  "mcpServers": { "git": { "command": "mcp-server-git", "args": ["--stdio"] } },
+  "keyboardShortcut": "ctrl+shift+r",
+  "welcomeMessage": "Ready!"
+}</pre>
+<table>
+<tr><td><code>name</code></td><td>Agent identifier</td></tr>
+<tr><td><code>prompt</code></td><td>System prompt (inline or <code>file://</code>)</td></tr>
+<tr><td><code>tools</code></td><td>Available tools list</td></tr>
+<tr><td><code>allowedTools</code></td><td>Auto-approved (wildcards: <code>fs_*</code>, <code>@server</code>)</td></tr>
+<tr><td><code>toolsSettings</code></td><td>Per-tool config (paths, commands)</td></tr>
+<tr><td><code>resources</code></td><td><code>file://</code> always loaded, <code>skill://</code> on-demand</td></tr>
+<tr><td><code>hooks</code></td><td>Lifecycle hook commands</td></tr>
+<tr><td><code>mcpServers</code></td><td>MCP servers (stdio or HTTP)</td></tr>
+<tr><td><code>toolAliases</code></td><td>Remap tool names</td></tr>
+<tr><td><code>keyboardShortcut</code></td><td>Quick-switch shortcut</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Hooks System</h2>
+<table>
+<th>Trigger</th><th>When</th><th>Block?</th>
+<tr><td><code>agentSpawn</code></td><td>Agent initializes</td><td>No</td></tr>
+<tr><td><code>userPromptSubmit</code></td><td>User sends message</td><td>No</td></tr>
+<tr><td><code>preToolUse</code></td><td>Before tool runs</td><td>Yes (exit 2)</td></tr>
+<tr><td><code>postToolUse</code></td><td>After tool runs</td><td>No</td></tr>
+<tr><td><code>stop</code></td><td>Assistant finishes</td><td>No</td></tr>
+</table>
+<h3>Exit Codes</h3>
+<ul>
+<li><b>0</b> — Success, STDOUT added to context</li>
+<li><b>2</b> — Block tool (preToolUse only)</li>
+<li><b>Other</b> — Warning, continues</li>
+</ul>
+<h3>Hook Options</h3>
+<ul>
+<li><code>command</code> (required), <code>matcher</code> (tool pattern)</li>
+<li><code>timeout_ms</code> (default: 10000), <code>max_output_size</code> (default: 10240)</li>
+<li><code>cache_ttl_seconds</code> (default: 0)</li>
+</ul>
+</section>
+
+<section>
+<h2>Settings Reference</h2>
+<pre>chat.defaultAgent &lt;name&gt;
+chat.defaultModel &lt;model-id&gt;
+chat.enableKnowledge true
+chat.enableCodeIntelligence true
+chat.enableSubagent true
+chat.enableTodoList true
+chat.enableThinking true
+chat.enableNotifications true
+chat.greeting.enabled false
+chat.disableAutoCompaction true
+chat.autoExpandToolOutput true
+telemetry.enabled false
+hooks.showStatus false</pre>
+<h3>Knowledge Settings</h3>
+<pre>knowledge.indexType Fast|Best
+knowledge.maxFiles 10000
+knowledge.chunkSize 512
+knowledge.chunkOverlap 128
+knowledge.defaultIncludePatterns '["**/*.rs"]'
+knowledge.defaultExcludePatterns '["target/**"]'</pre>
+<h3>Scopes</h3>
+<ul>
+<li><b>Global:</b> <code>~/.kiro/settings/cli.json</code></li>
+<li><b>Workspace:</b> <code>.kiro/settings/cli.json</code></li>
+<li><b>Priority:</b> Session &gt; Workspace &gt; Global</li>
+</ul>
+</section>
+
+<section>
+<h2>MCP Servers</h2>
+<h3>Stdio (Local)</h3>
+<pre>{ "command": "mcp-server-git",
+  "args": ["--stdio"],
+  "env": { "KEY": "value" },
+  "timeout": 120000,
+  "disabled": false,
+  "disabledTools": ["dangerous_tool"] }</pre>
+<h3>HTTP (Remote)</h3>
+<pre>{ "url": "https://mcp.example.com/sse",
+  "headers": { "Authorization": "Bearer $TOKEN" },
+  "oauthScopes": ["mcp", "profile"] }</pre>
+</section>
+
+<section>
+<h2>Code Intelligence</h2>
+<h3>Tree-sitter (Built-in, 18 languages)</h3>
+<p>Bash, C, C++, C#, Elixir, Go, Java, JS, Kotlin, Lua, PHP, Python, Ruby, Rust, Scala, Swift, TSX, TS</p>
+<p>Ops: <code>search_symbols</code>, <code>pattern_search</code>, <code>pattern_rewrite</code>, <code>generate_codebase_overview</code>, <code>search_codebase_map</code>, <code>get_document_symbols</code>, <code>lookup_symbols</code></p>
+<h3>LSP (requires <code>/code init</code>)</h3>
+<p>Ops: <code>find_references</code>, <code>goto_definition</code>, <code>rename_symbol</code>, <code>format</code>, <code>get_diagnostics</code>, <code>get_hover</code>, <code>get_completions</code></p>
+</section>
+
+<section>
+<h2>Keyboard Shortcuts</h2>
+<table>
+<tr><td><code>Ctrl+C</code></td><td>Cancel / exit</td></tr>
+<tr><td><code>Ctrl+R</code></td><td>Search history</td></tr>
+<tr><td><code>Shift+Tab</code></td><td>Toggle plan/execution</td></tr>
+<tr><td><code>Up/Down</code></td><td>Navigate history</td></tr>
+</table>
+</section>
+
+<section>
+<h2>File Locations</h2>
+<table>
+<tr><td>Global agents</td><td><code>~/.kiro/agents/</code></td></tr>
+<tr><td>Workspace agents</td><td><code>.kiro/agents/</code></td></tr>
+<tr><td>Global settings</td><td><code>~/.kiro/settings/cli.json</code></td></tr>
+<tr><td>Workspace settings</td><td><code>.kiro/settings/cli.json</code></td></tr>
+<tr><td>Sessions</td><td><code>~/.kiro/sessions/cli/</code></td></tr>
+</table>
+</section>
+
+<section>
+<h2>Environment Variables</h2>
+<table>
+<tr><td><code>EDITOR</code> / <code>VISUAL</code></td><td>Editor for /editor, /reply</td></tr>
+<tr><td><code>KIRO_CHAT_LOG_FILE</code></td><td>Override log location</td></tr>
+<tr><td><code>KIRO_LOG_NO_COLOR</code></td><td>Disable ANSI colors (set to 1)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Tool Permission Levels</h2>
+<ul>
+<li><b>allowed</b> — Auto-approved</li>
+<li><b>requires-approval</b> — Prompts each use (default)</li>
+<li><b>denied</b> — Blocked</li>
+</ul>
+</section>
+
+<section>
+<h2>Tips</h2>
+<ul>
+<li>Local agents override global with same name</li>
+<li>Use <code>--trust-all-tools</code> in CI/headless mode</li>
+<li>Agent shortcuts toggle back to previous agent</li>
+<li><code>skill://</code> on-demand vs <code>file://</code> immediate</li>
+<li>Use <code>/compact</code> near context limits</li>
+<li><code>@server_name</code> trusts all tools from MCP server</li>
+<li><code>@builtin</code> trusts all built-in tools</li>
+</ul>
+</section>
+
+</body>
+</html>
